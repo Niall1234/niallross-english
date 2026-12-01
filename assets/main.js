@@ -24,12 +24,12 @@ filterButtons.forEach((button) => {
 });
 
 document.addEventListener("DOMContentLoaded", () => {
+  // If we are on GitHub Pages subfolder (/niallross-english/) vs local root
+  const isGitHubPages = window.location.pathname.startsWith("/niallross-english");
+  const basePath = isGitHubPages ? "/niallross-english/" : "/";
+
   const headerContainer = document.getElementById("site-header");
   if (headerContainer) {
-    // If we are on GitHub Pages subfolder (/niallross-english/) vs local root
-    const isGitHubPages = window.location.pathname.startsWith("/niallross-english");
-    const basePath = isGitHubPages ? "/niallross-english/" : "/";
-    
     // Fetch header using absolute root path
     fetch(`${basePath}components/header.html`)
       .then((res) => {
@@ -42,7 +42,7 @@ document.addEventListener("DOMContentLoaded", () => {
         // Highlight active link matching current URL
         const currentPath = window.location.pathname;
         const navLinks = headerContainer.querySelectorAll("nav a");
-        
+
         navLinks.forEach((link) => {
           const href = link.getAttribute("href");
           if (href === "about" || href === "about/" || href.includes("about")) {
@@ -58,4 +58,38 @@ document.addEventListener("DOMContentLoaded", () => {
       })
       .catch((err) => console.error("Header fetch error:", err));
   }
+  const pageKey = document.body.dataset.page; // 'home' or 'about'
+
+  fetch(`${basePath}assets/content.json`)
+    .then((response) => response.json())
+    .then((data) => {
+      if (!pageKey || !data[pageKey]) return;
+
+      const pageData = data[pageKey];
+      if (pageData.hero) {
+        const eyebrowEl = document.getElementById("hero-eyebrow");
+        const headingEl = document.getElementById("hero-heading");
+        const leadEl = document.getElementById("hero-lead");
+
+        if (eyebrowEl && pageData.hero.eyebrow) eyebrowEl.textContent = pageData.hero.eyebrow;
+        if (headingEl && pageData.hero.heading) headingEl.textContent = pageData.hero.heading;
+        if (leadEl && pageData.hero.lead) leadEl.textContent = pageData.hero.lead;
+      }
+
+      // Populate Focus Areas if on the home page
+      const grid = document.querySelector(".grid");
+      if (grid && pageData.focusAreas) {
+        grid.innerHTML = pageData.focusAreas
+          .map(
+            (item) => `
+          <article class="card" data-category="${item.category}">
+            <h3>${item.title}</h3>
+            <p>${item.description}</p>
+          </article>
+        `
+          )
+          .join("");
+      }
+    })
+    .catch((err) => console.error("Error loading content.json:", err));
 });

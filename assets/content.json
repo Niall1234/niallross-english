@@ -1,0 +1,29 @@
+{
+    "home": {
+        "hero": {
+            "eyebrow": "1-on-1 Coaching for Engineers, PMs & Tech Teams",
+            "heading": "Communicate clearly in English across technical & business rooms.",
+            "lead": "Practical, tailored sessions for leading meetings, breaking down complex architecture, acing interviews, and walking through code with confidence."
+        },
+        "focusAreas": [
+            {
+                "category": "meetings",
+                "title": "Business Meetings & Standups",
+                "description": "Push back politely, summarize trade-offs, ask sharp clarifying questions, and keep updates concise."
+            },
+            {
+                "category": "technical",
+                "title": "Explaining Technical Concepts",
+                "description": "Translate system design, trade-offs, and technical debt for non-technical stakeholders without losing accuracy."
+            }
+        ]
+    },
+    "about": {
+        "hero": {
+            "eyebrow": "1-on-1 Coaching for Engineers, PMs & Tech Teams",
+            "heading": "Introduction Video",
+            "lead": "Practical, tailored sessions for leading meetings, breaking down complex architecture, acing interviews, and walking through code with confidence."
+        }
+        
+    }
+}
