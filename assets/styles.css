@@ -267,3 +267,8 @@ h1 {
 #testimonials p {
   color: var(--muted);
 }
+
+q {
+  font-family: 'Montserrat';
+  font-style: italic;
+}

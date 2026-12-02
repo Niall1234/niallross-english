@@ -24,6 +24,12 @@
             "heading": "Introduction Video",
             "lead": "Practical, tailored sessions for leading meetings, breaking down complex architecture, acing interviews, and walking through code with confidence."
         }
-        
+    },
+    "lessons": {
+        "hero": {
+            "eyebrow": "1-on-1 Coaching for Engineers, PMs & Tech Teams",
+            "heading": "Introduction Video",
+            "lead": "Practical, tailored sessions for leading meetings, breaking down complex architecture, acing interviews, and walking through code with confidence."
+        }
     }
 }
