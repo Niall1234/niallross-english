@@ -70,10 +70,17 @@ document.addEventListener("DOMContentLoaded", () => {
         const eyebrowEl = document.getElementById("hero-eyebrow");
         const headingEl = document.getElementById("hero-heading");
         const leadEl = document.getElementById("hero-lead");
+        const testimonialQuote1El = document.getElementById("quote1");
+        const testimonialQuote2El = document.getElementById("quote2");
+        const testimonialQuote3El = document.getElementById("quote3");  
 
+        // populate all areas if they exist in the JSON and on the page
         if (eyebrowEl && pageData.hero.eyebrow) eyebrowEl.textContent = pageData.hero.eyebrow;
         if (headingEl && pageData.hero.heading) headingEl.textContent = pageData.hero.heading;
         if (leadEl && pageData.hero.lead) leadEl.textContent = pageData.hero.lead;
+        if (testimonialQuote1El && pageData.testimonials.quote1) testimonialQuote1El.textContent = pageData.testimonials.quote1;
+        if (testimonialQuote2El && pageData.testimonials.quote2) testimonialQuote2El.textContent = pageData.testimonials.quote2;
+        if (testimonialQuote3El && pageData.testimonials.quote3) testimonialQuote3El.textContent = pageData.testimonials.quote3;
       }
 
       // Populate Focus Areas if on the home page
